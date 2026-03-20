@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<body>
+    <div class="sh">
+    <h1>stopwatch using JS</h1>
+
+    <p>
+        <span id="seconds">00</span> : <span id="milliseconds">00</span>
+    </p>
+
+    <button id="button-start">start</button>
+    <button id="button-stop">stop</button>
+    <button id="button-reset">reset</button>
+    </div>
+
+    <script>
+        window.onload = function ( ) {
+
+            let seconds = 0 ;
+            let milliseconds = 0;
+            let timer = null;
+
+
+            const secDisplay = document.getElementById("seconds");
+            const msDisplay = document.getElementById("milliseconds");
+
+            const startBtn = document.getElementById("button-start")
+            const stopBtn = document.getElementById("button-stop")
+            const resetBtn = document.getElementById("button-reset") 
+
+
+
+            startBtn.onclick = function() {
+                clearInterval(timer);
+                timer = setInterval(updateTime, 10);
+            };
+
+            stopBtn.onclick = function () {
+                clearInterval(timer);
+            };
+
+            resetBtn.onclick = function () {
+                clearInterval(timer);
+                seconds = 0 ;
+                milliseconds = 0 ;
+                secDisplay.innerHTML = "00";
+                msDisplay.innerHTML = "00";
+            };
+
+
+            function updateTime() {
+                milliseconds++;
+
+                if (milliseconds === 100 ) {
+                    seconds++;
+                    milliseconds = 0 ;
+                }
+
+                msDisplay.innerHTML = milliseconds <10 ? "0" + milliseconds : milliseconds ;
+                secDisplay.innerHTML = seconds <10 ? "0" + seconds : seconds ;
+            }
+        };
+    </script>
+</body>
+</html>
